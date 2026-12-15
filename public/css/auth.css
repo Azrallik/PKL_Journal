@@ -1,0 +1,635 @@
+/*
+ * BearSpace — Pink Color Theme
+ * Baby Pink  : #FCEEF1
+ * Dusty Pink : #E8C4CE
+ * Rose       : #B98291
+ * White      : #FFFDFC
+ */
+
+
+        /* =========================================
+           1. GLOBAL
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* BearSpace Pink Palette */
+            --baby-pink: #FCEEF1;
+            --dusty-pink: #E8C4CE;
+            --rose: #B98291;
+            --soft-white: #FFFDFC;
+
+            /* Semantic colors */
+            --primary: var(--rose);
+            --primary-dark: #9F6878;
+            --primary-light: var(--baby-pink);
+            --text-dark: #38252D;
+            --text-muted: #987F87;
+            --border: #E8D5DA;
+            --background: var(--soft-white);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            background: var(--background);
+            color: var(--text-dark);
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 800;
+            transition: color .2s ease;
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+
+        /* =========================================
+           2. MAIN LAYOUT
+        ========================================= */
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+
+        /* =========================================
+           3. VISUAL PANEL
+        ========================================= */
+
+        .visual-panel {
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 45px 55px;
+
+            background: var(--baby-pink);
+        }
+
+        .logo {
+            color: var(--text-dark);
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span,
+        .mobile-logo span {
+            color: var(--rose);
+        }
+
+        .illustration {
+            flex: 1;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            gap: 20px;
+            text-align: center;
+        }
+
+        .visual-panel h1 {
+            max-width: 400px;
+            font-size: 38px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .visual-panel p {
+            max-width: 340px;
+
+            color: #8C747D;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .copyright {
+            color: #A58F96;
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           4. BEAR MASCOT STAGE
+        ========================================= */
+
+        .mascot-stage {
+            width: 350px;
+            max-width: 90%;
+            aspect-ratio: 1;
+
+            display: grid;
+            place-items: center;
+
+            position: relative;
+
+            animation: bearFloat 4s ease-in-out infinite;
+        }
+
+        .bear {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+
+            filter: drop-shadow(
+                0 12px 14px rgba(80, 55, 35, .13)
+            );
+        }
+
+
+        /* =========================================
+           5. CIRCULAR FRAME
+        ========================================= */
+
+        .mascot-ring {
+            fill: none;
+            stroke: var(--rose);
+            stroke-width: 5;
+        }
+
+        .mascot-ring-inner {
+            fill: none;
+            stroke: var(--dusty-pink);
+            stroke-width: 2;
+            stroke-dasharray: 5 8;
+        }
+
+        .mascot-decoration {
+            fill: var(--rose);
+        }
+
+        .mascot-decoration-light {
+            fill: #ffffff;
+            opacity: .85;
+        }
+
+
+        /* =========================================
+           6. BEAR BODY
+        ========================================= */
+
+        /*
+         * Kepala dan tubuh tidak lagi dianimasikan
+         * secara terpisah.
+         *
+         * Seluruh bentuk maskot tetap menyatu.
+         */
+
+        #bearBust {
+            transform: none;
+        }
+
+        #bearHead {
+            transform: none;
+        }
+
+
+        /* =========================================
+           7. BEAR EYES
+        ========================================= */
+
+        .bear-eye {
+            opacity: 1;
+            transition: opacity .2s ease;
+        }
+
+        .bear-eyelid {
+            fill: none;
+            stroke: #6D4653;
+            stroke-width: 4;
+            stroke-linecap: round;
+
+            opacity: 0;
+
+            transition: opacity .2s ease;
+        }
+
+
+        /*
+         * NORMAL EXPRESSION
+         *
+         * Both eyes are visible.
+         */
+
+        .bear .eye-left,
+        .bear .eye-right {
+            opacity: 1;
+        }
+
+        .bear .eyelid-left,
+        .bear .eyelid-right {
+            opacity: 0;
+        }
+
+
+        /*
+         * PASSWORD FOCUSED
+         *
+         * Both eyes are closed.
+         */
+
+        .bear.password-hidden .eye-left,
+        .bear.password-hidden .eye-right {
+            opacity: 0;
+        }
+
+        .bear.password-hidden .eyelid-left,
+        .bear.password-hidden .eyelid-right {
+            opacity: 1;
+        }
+
+
+        /*
+         * PASSWORD VISIBLE
+         *
+         * Left eye stays closed.
+         * Right eye becomes visible.
+         */
+
+        .bear.password-visible .eye-left {
+            opacity: 0;
+        }
+
+        .bear.password-visible .eye-right {
+            opacity: 1;
+        }
+
+        .bear.password-visible .eyelid-left {
+            opacity: 1;
+        }
+
+        .bear.password-visible .eyelid-right {
+            opacity: 0;
+        }
+
+
+        /* =========================================
+           8. RIGHT FORM PANEL
+        ========================================= */
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 25px;
+            background: var(--soft-white);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 410px;
+
+            animation: appear .7s ease;
+        }
+
+        .mobile-logo {
+            display: none;
+        }
+
+        .login-card h2 {
+            margin-bottom: 8px;
+
+            font-size: 34px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            margin-bottom: 35px;
+
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           9. FORM INPUT
+        ========================================= */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 53px;
+
+            padding: 0 16px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition:
+                border-color .25s ease,
+                box-shadow .25s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--rose);
+
+            box-shadow:
+                0 0 0 3px rgba(185, 130, 145, .16);
+        }
+
+        #password {
+            padding-right: 75px;
+        }
+
+
+        /* =========================================
+           10. PASSWORD TOGGLE
+        ========================================= */
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+
+            transform: translateY(-50%);
+
+            border: none;
+            background: transparent;
+
+            color: var(--primary);
+
+            cursor: pointer;
+
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-dark);
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
+            border-radius: 3px;
+        }
+
+
+        /* =========================================
+           11. FORM OPTIONS
+        ========================================= */
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin: 5px 0 27px;
+
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: #8C747D;
+        }
+
+        .remember input {
+            accent-color: var(--rose);
+        }
+
+
+        /* =========================================
+           12. LOGIN BUTTON
+        ========================================= */
+
+        .login-button {
+            width: 100%;
+            height: 54px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--rose);
+            color: white;
+
+            font-size: 15px;
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition:
+                background .25s ease,
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+        .login-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(185, 130, 145, .22);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+
+        /* =========================================
+           13. REGISTER
+        ========================================= */
+
+        .register-text {
+            margin-top: 27px;
+
+            color: #987F87;
+            font-size: 13px;
+            text-align: center;
+        }
+
+
+        /* =========================================
+           14. ANIMATIONS
+        ========================================= */
+
+        @keyframes bearFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================================
+           15. TABLET
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            .login-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-panel {
+                min-height: auto;
+                padding: 25px 24px 10px;
+            }
+
+            .visual-panel .logo {
+                font-size: 23px;
+            }
+
+            .visual-panel .illustration {
+                gap: 8px;
+                padding: 15px 0;
+            }
+
+            .mascot-stage {
+                width: 190px;
+            }
+
+            .visual-panel h1 {
+                max-width: 320px;
+                font-size: 23px;
+            }
+
+            .visual-panel p {
+                max-width: 300px;
+                font-size: 12px;
+            }
+
+            .visual-panel .copyright {
+                display: none;
+            }
+
+            .form-panel {
+                min-height: auto;
+                padding: 35px 24px 45px;
+                align-items: flex-start;
+            }
+
+            .login-card {
+                max-width: 450px;
+            }
+        }
+
+
+        /* =========================================
+           16. SMALL MOBILE
+        ========================================= */
+
+        @media (max-width: 480px) {
+
+            .visual-panel {
+                padding: 20px 20px 5px;
+            }
+
+            .mascot-stage {
+                width: 155px;
+            }
+
+            .visual-panel h1 {
+                font-size: 21px;
+            }
+
+            .visual-panel p {
+                font-size: 11px;
+            }
+
+            .form-panel {
+                padding: 25px 24px 40px;
+            }
+
+            .login-card h2 {
+                font-size: 29px;
+            }
+
+            .subtitle {
+                margin-bottom: 27px;
+            }
+        }
+
+
+        /* =========================================
+           17. REDUCED MOTION
+        ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .mascot-stage,
+            .login-card {
+                animation: none !important;
+            }
+
+            .bear-eye,
+            .bear-eyelid {
+                transition: none !important;
+            }
+        }
+
+        .error-message {
+            display: block;
+            color: #C94F68;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .success-message {
+            display: block;
+            color: #7D5965;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
